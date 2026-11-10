@@ -107,6 +107,40 @@ function VizStock() {
   );
 }
 
+function VizQueueLab() {
+  return (
+    <div className="viz">
+      <div className="viz-hd"><span>QueueLab · local benchmark</span><span>Jobs/min</span></div>
+      <svg viewBox="0 0 320 150" role="img" aria-label="Throughput rose from 93.7 jobs per minute with one worker to 351.4 with eight workers">
+        {[{ label: '1 worker', rate: 93.7 }, { label: '8 workers', rate: 351.4 }].map(({ label, rate }, index) => (
+          <g key={label} transform={`translate(24 ${24 + index * 60})`}>
+            <text y="12" fill="currentColor" fontSize="12">{label}</text>
+            <rect y="20" width={rate * 0.64} height="12" rx="3" fill="var(--accent)"/>
+            <text x={rate * 0.64 + 8} y="30" fill="currentColor" fontSize="12">{rate}</text>
+          </g>
+        ))}
+      </svg>
+    </div>
+  );
+}
+
+function VizAlphaForge() {
+  return (
+    <div className="viz">
+      <div className="viz-hd"><span>BTC / ETH · hourly forecasts</span><span>Walk-forward</span></div>
+      <svg viewBox="0 0 320 150" role="img" aria-label="AlphaForge workflow: train, forecast, and evaluate">
+        <path d="M100 73h20m80 0h20" stroke="currentColor" opacity=".45"/>
+        {['Train', 'Forecast', 'Evaluate'].map((step, index) => (
+          <g key={step} transform={`translate(${20 + index * 100} 52)`}>
+            <rect width="80" height="42" rx="6" fill="none" stroke="currentColor" opacity=".45"/>
+            <text x="40" y="26" textAnchor="middle" fill="currentColor" fontSize="12">{step}</text>
+          </g>
+        ))}
+      </svg>
+    </div>
+  );
+}
+
 function VizVibeTerminal() {
   // Vibe Terminal — real-time cross-exchange premium + risk monitor
   const bids = [72, 58, 48, 36, 28];
@@ -431,6 +465,22 @@ const FEATURED = [
 ];
 
 const PROJECTS = [
+  {
+    title: 'QueueLab',
+    type: 'Full-Stack / Backend',
+    summary: 'Distributed CSV processing with streaming validation, retry and crash recovery, and live job tracking. In local benchmarks on 280,000-row files, throughput rose from 93.7 to 351.4 jobs/min with one to eight workers while API submission p95 stayed at or below 21 ms.',
+    Viz: VizQueueLab,
+    stack: ['Angular', 'NestJS', 'BullMQ', 'Redis', 'PostgreSQL', 'Socket.IO'],
+  },
+  {
+    title: 'AlphaForge',
+    type: 'ML / Data',
+    summary: 'Hourly BTC and ETH forecasting with PyTorch LSTM and Transformer models. Compares forecasts against statistical baselines using chronological splits and walk-forward backtests that account for fees and slippage. A public dashboard tracks forecasts and scores them as outcomes arrive.',
+    Viz: VizAlphaForge,
+    stack: ['Python', 'PyTorch', 'FastAPI', 'scikit-learn', 'GitHub Actions'],
+    repo: 'https://github.com/suheum-heo/alphaforge',
+    demo: 'https://suheum-heo.github.io/alphaforge/',
+  },
   {
     title: 'MiniRedis',
     type: 'Systems / Backend',

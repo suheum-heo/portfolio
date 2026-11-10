@@ -223,7 +223,7 @@ function CompactProject({ p }) {
         </div>
         <div className="project-foot">
           <div className="project-links">
-            <a className="link-ext" href={p.repo} target="_blank" rel="noopener"><I.github size={14}/> Code <I.ext/></a>
+            {p.repo && <a className="link-ext" href={p.repo} target="_blank" rel="noopener"><I.github size={14}/> Code <I.ext/></a>}
             {p.demo && <a className="link-ext" href={p.demo} target="_blank" rel="noopener">Demo <I.ext/></a>}
           </div>
         </div>
