@@ -178,6 +178,23 @@ function VizVibeTerminal() {
   );
 }
 
+function VizRustDB() {
+  const lines = ['rustdb> CREATE TABLE users (id INT);', 'OK', 'rustdb> INSERT INTO users VALUES (1);', '1 row inserted', 'rustdb> SELECT id FROM users;', '1 row returned'];
+  return (
+    <div className="viz">
+      <div className="viz-hd"><span>RustDB · SQL shell</span></div>
+      <svg viewBox="0 0 320 150" role="img" aria-label="Example RustDB SQL session">
+        <g fontFamily="var(--font-mono)" fontSize="11">
+          {lines.map((line, i) => (
+            <text key={i} x="22" y={24 + i * 22}
+                  fill={i % 2 === 0 ? 'var(--fg-muted)' : 'var(--accent)'}>{line}</text>
+          ))}
+        </g>
+      </svg>
+    </div>
+  );
+}
+
 function VizMiniRedis() {
   const lines = ['> SET greeting hello', '+OK', '> GET greeting', 'hello', '> INCR visits', ':1'];
   return (
@@ -466,6 +483,14 @@ const FEATURED = [
 
 const PROJECTS = [
   {
+    title: 'RustDB',
+    type: 'Database Systems · In Progress',
+    summary: 'A relational SQL engine in Rust with an interactive shell and in-memory or file-backed storage. It runs typed queries with two-table INNER and LEFT JOINs and grouped aggregates, uses B+ tree indexes for integer lookups, and replays a write-ahead log to recover interrupted commits.',
+    Viz: VizRustDB,
+    stack: ['Rust', 'SQL', 'B+ trees', 'Write-ahead logging'],
+    repo: 'https://github.com/suheum-heo/rustdb',
+  },
+  {
     title: 'QueueLab',
     type: 'Full-Stack / Backend',
     summary: 'Distributed CSV processing with streaming validation, retry and crash recovery, and live job tracking. In local benchmarks on 280,000-row files, throughput rose from 93.7 to 351.4 jobs/min with one to eight workers while API submission p95 stayed at or below 21 ms.',
@@ -554,8 +579,8 @@ const SKILLS = [
     key: 'lang',
     title: 'Languages',
     icon: 'lang',
-    tag: '07',
-    items: ['Python', 'TypeScript', 'JavaScript', 'Java', 'Swift', 'SQL', 'R'],
+    tag: '08',
+    items: ['Python', 'TypeScript', 'JavaScript', 'Java', 'Swift', 'SQL', 'R', 'Rust'],
   },
   {
     key: 'front',
