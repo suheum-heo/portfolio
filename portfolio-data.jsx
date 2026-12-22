@@ -179,16 +179,18 @@ function VizVibeTerminal() {
 }
 
 function VizRustDB() {
-  const lines = ['rustdb> CREATE TABLE users (id INT);', 'OK', 'rustdb> INSERT INTO users VALUES (1);', '1 row inserted', 'rustdb> SELECT id FROM users;', '1 row returned'];
   return (
     <div className="viz">
-      <div className="viz-hd"><span>RustDB · SQL shell</span></div>
-      <svg viewBox="0 0 320 150" role="img" aria-label="Example RustDB SQL session">
-        <g fontFamily="var(--font-mono)" fontSize="11">
-          {lines.map((line, i) => (
-            <text key={i} x="22" y={24 + i * 22}
-                  fill={i % 2 === 0 ? 'var(--fg-muted)' : 'var(--accent)'}>{line}</text>
-          ))}
+      <div className="viz-hd"><span>RustDB · Text top 10</span><span>100k rows</span></div>
+      <svg viewBox="0 0 320 150" role="img" aria-label="Warm query medians in one paired run. Full sort took 7.098 milliseconds and bounded heap selection took 0.783 milliseconds.">
+        <g fontFamily="var(--font-mono)" fontSize="12" fill="var(--fg)">
+          <text x="10" y="23">Full sort</text>
+          <text x="310" y="23" textAnchor="end">7.098 ms</text>
+          <rect x="10" y="33" width="300" height="12" rx="3" fill="var(--fg-muted)" />
+          <text x="10" y="77">Bounded heap</text>
+          <text x="310" y="77" textAnchor="end">0.783 ms</text>
+          <rect x="10" y="87" width={300 * 0.783 / 7.098} height="12" rx="3" fill="var(--accent)" />
+          <text x="10" y="132" fill="var(--fg-muted)" fontSize="11">Warm query medians · paired run 1 of 2</text>
         </g>
       </svg>
     </div>
@@ -485,7 +487,7 @@ const PROJECTS = [
   {
     title: 'RustDB',
     type: 'Database Systems · In Progress',
-    summary: 'A relational SQL engine in Rust with an interactive shell and in-memory or file-backed storage. It runs typed queries with two-table INNER and LEFT JOINs and grouped aggregates, uses B+ tree indexes for integer lookups, and replays a write-ahead log to recover interrupted commits.',
+    summary: 'I built a SQL engine in Rust with joins, aggregation, B+ tree indexes and crash recovery. A bounded heap cut warm top-10 query latency by 87.5–89% on 100,000 rows sorted by text and ID. For bulk deletes, scanning ordered index entries cut index maintenance time by 21% when removing half the rows.',
     Viz: VizRustDB,
     stack: ['Rust', 'SQL', 'B+ trees', 'Write-ahead logging'],
     repo: 'https://github.com/suheum-heo/rustdb',
