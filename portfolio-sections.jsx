@@ -190,10 +190,10 @@ function FeaturedProject({ p }) {
         <div className="project-foot">
           <div className="project-links">
             <a className="link-ext" href={p.repo} target="_blank" rel="noopener"><I.github size={14}/> Code <I.ext/></a>
-            <a className="link-ext" href={p.demo} target="_blank" rel="noopener">Live demo <I.ext/></a>
+            {p.demo && <a className="link-ext" href={p.demo} target="_blank" rel="noopener">Live demo <I.ext/></a>}
           </div>
-          <a className="btn btn-sm btn-ghost" href={p.demo} target="_blank" rel="noopener">
-            Open <I.arrow size={13} className="arrow"/>
+          <a className="btn btn-sm btn-ghost" href={p.demo || p.repo} target="_blank" rel="noopener">
+            {p.demo ? 'Open' : 'View code'} <I.arrow size={13} className="arrow"/>
           </a>
         </div>
       </div>
@@ -219,7 +219,7 @@ function CompactProject({ p }) {
         <h3 className="project-title" style={{ fontSize: 'var(--fs-lg)' }}>{p.title}</h3>
         <p className="project-sum">{p.summary}</p>
         <div className="project-tags">
-          {p.stack.slice(0, 4).map((s) => <span className="badge" key={s}>{s}</span>)}
+          {p.stack.map((s) => <span className="badge" key={s}>{s}</span>)}
         </div>
         <div className="project-foot">
           <div className="project-links">

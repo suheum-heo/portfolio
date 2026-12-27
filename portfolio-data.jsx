@@ -469,7 +469,7 @@ const FEATURED = [
     title: 'FootyLens',
     role: 'Solo · Multi-service platform',
     type: 'Full-Stack',
-    status: 'Live',
+    status: 'Source available',
     summary: 'Football match-analysis platform that pulls live Premier League data, computes xG / form / top-scorer analytics, and serves a Next.js dashboard. Five services orchestrated through Docker Compose.',
     Viz: VizFootyLens,
     highlights: [
@@ -479,7 +479,7 @@ const FEATURED = [
     ],
     stack: ['Next.js 16', 'FastAPI', 'Django', 'PostgreSQL', 'Redis', 'Docker'],
     repo: 'https://github.com/suheum-heo/footylens',
-    demo: 'https://github.com/suheum-heo/footylens',
+    demo: null,
   },
 ];
 
@@ -561,17 +561,17 @@ const PROJECTS = [
   {
     title: 'Course Planner',
     type: 'Full-Stack',
-    summary: 'Drag-and-drop semester planner for UW–Madison CS/DS majors with prerequisite checking and credit-load warnings.',
+    summary: 'Semester planner for UW–Madison CS/DS majors with course search, prerequisite validation, degree-progress tracking, and saved multi-semester plans.',
     Viz: VizCourse,
-    stack: ['React', 'Express', 'Postgres', 'Prisma'],
+    stack: ['React', 'TypeScript', 'Express', 'Prisma', 'SQLite'],
     repo: 'https://github.com/suheum-heo/course-planner', demo: 'https://course-planner-k7rm.vercel.app/',
   },
   {
     title: 'Weather & Location Dashboard',
     type: 'Product',
-    summary: 'Realtime weather + Mapbox dashboard with bookmark sync and a Flask backend that caches third-party API calls.',
+    summary: 'City dashboard for weather, air quality, local news, and saved favorites, with city disambiguation, OpenWeather data, and Geoapify static maps.',
     Viz: VizWeather,
-    stack: ['React', 'Flask', 'Mapbox', 'Redis'],
+    stack: ['React', 'TypeScript', 'Express', 'Prisma', 'PostgreSQL'],
     repo: 'https://github.com/suheum-heo/weather-location-dashboard', demo: 'https://weather-location-dashboard.vercel.app/',
   },
 ];
