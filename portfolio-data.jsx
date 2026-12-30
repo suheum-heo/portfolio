@@ -483,7 +483,49 @@ const FEATURED = [
   },
 ];
 
+function VizCardNet() {
+  return <div className="viz">
+    <div className="viz-hd"><span>CardNet · fault test</span><span>30 min</span></div>
+    <svg viewBox="0 0 320 150" role="img" aria-label="875,180 API calls with 66 retries and zero terminal errors">
+      <text x="20" y="62" fontSize="44" fill="var(--accent)">875,180</text>
+      <text x="20" y="85" fontSize="14" fill="currentColor">API calls across 11 outages</text>
+      <text x="20" y="126" fontSize="14" fill="currentColor">66 retries · 0 terminal errors</text>
+    </svg>
+  </div>;
+}
+
+function VizCardIQ() {
+  return <div className="viz">
+    <div className="viz-hd"><span>CardIQ · simulation</span><span>Net rewards</span></div>
+    <svg viewBox="0 0 320 150" role="img" aria-label="Simulated annual rewards increased from $132.52 to $280.74">
+      {['Original', 'Optimized'].map((label,i) => <g key={label} transform={'translate(20 '+(25+i*60)+')'}>
+        <text y="10" fontSize="13" fill="currentColor">{label}</text>
+        <rect y="20" width={i ? 210 : 99.13} height="14" rx="3" fill="var(--accent)" opacity={i ? 1 : 0.55}/>
+        <text x={i ? 218 : 107} y="32" fontSize="13" fill="currentColor">{i ? '$280.74' : '$132.52'}</text>
+      </g>)}
+    </svg>
+  </div>;
+}
+
 const PROJECTS = [
+  {
+    title: 'CardNet',
+    type: 'Payment Systems',
+    summary: 'Trace a payment from authorization to settlement, then refund it and inspect the ledger. In a 30-minute Docker test on one host, the simulator handled 875,180 API calls through 11 outages with 12.1 ms p95 latency.',
+    Viz: VizCardNet,
+    stack: ['Go', 'PostgreSQL', 'Kafka', 'React', 'WebAssembly'],
+    repo: 'https://github.com/suheum-heo/cardnet',
+    demo: 'https://suheum-heo.github.io/cardnet/',
+  },
+  {
+    title: 'CardIQ',
+    type: 'Rewards Optimization',
+    summary: 'Compare cards for one purchase or plan a year of spending around reward caps, fees and credits. In the demo, moving 15 purchases among the same four cards increased simulated annual net rewards by $148.22 without changing spending.',
+    Viz: VizCardIQ,
+    stack: ['Python', 'FastAPI', 'OR-Tools', 'HiGHS', 'React', 'Pyodide'],
+    repo: 'https://github.com/suheum-heo/card-iq',
+    demo: 'https://suheum-heo.github.io/card-iq/?tour=1',
+  },
   {
     title: 'RustDB',
     type: 'Database Systems · In Progress',
